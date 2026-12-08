@@ -1,264 +1,437 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>❤SAGA❤</title>
     <link rel="stylesheet" href="main.css">
     <link rel="stylesheet" href="reset.css">
     <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Graduate&family=Noto+Sans+TC:wght@100&family=Noto+Serif+TC:wght@500&family=Roboto:wght@300&family=Titillium+Web&display=swap" rel="stylesheet"> 
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron&family=Stardos+Stencil&display=swap" rel="stylesheet"> 
-    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet"> 
-<!-- 
-    font-family: 'Graduate', cursive;
-    font-family: 'Noto Sans TC', sans-serif;
-    font-family: 'Noto Serif TC', serif;
-    font-family: 'Roboto', sans-serif;
-    font-family: 'Titillium Web', sans-serif;
-    font-family: 'Stardos Stencil', cursive;
-    font-family: 'Orbitron', sans-serif;
-    font-family: 'VT323', monospace;
--->
-    <title>❤SAGA❤</title>
+    <link href="https://fonts.googleapis.com/css2?family=Graduate&family=Noto+Sans+TC:wght@100&family=Noto+Serif+TC:wght@500&family=Roboto:wght@300&family=Titillium+Web&family=Orbitron&family=Stardos+Stencil&family=VT323&display=swap" rel="stylesheet">
+    <style>
+        #date      { font-size: small; color: #0C0C0C; text-align: center; }
+        #clock     { font-family: 'VT323', monospace; font-size: 72px; color: #91989F; text-align: center; }
+        .hyperlinks { font-family: 'VT323', monospace; }
+        .sep       { color: #91989F; }
+        .cat       { font-family: 'VT323', monospace; color: #91989F; font-size: 14px; text-align: center; }
+
+        /* ---- 上方股價、下方新聞跑馬燈 ---- */
+        :root { --ticker-size: 15px; }          /* 跑馬燈字體大小，改這裡 */
+        body { padding-bottom: 44px; }
+        .ticker {
+            position: fixed; left: 0; right: 0; z-index: 100;
+            height: 20px; line-height: 20px; overflow: hidden; white-space: nowrap;
+            background: rgba(12, 12, 12, 0.9);
+            font-family: 'VT323', monospace; font-size: var(--ticker-size); color: #91989F;
+        }
+        #stock-bar { bottom: 21px; border-top: 1px solid #333; }   /* 股價在新聞上面 */
+        #news-bar  { bottom: 0; border-top: 1px solid #333; }
+        .track { display: inline-block; padding-left: 100%; animation: ticker-scroll 60s linear infinite; }
+        .ticker:hover .track { animation-play-state: paused; }      /* 滑鼠移上去會暫停 */
+        .track a { color: #c8c8c8; text-decoration: none; }
+        .track a:hover { color: #ffffff; text-decoration: underline; }
+        .track .dot { color: #E83015; margin: 0 1.2em; }
+        .track .gap { margin: 0 1.5em; }
+        .up   { color: #ffc08a; }    /* 漲：淡橘 */
+        .down { color: #8cc8ff; }    /* 跌：淡藍 */
+        @keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+    </style>
 </head>
 
 <body>
-    <div id="outer">
-        <div id="middle">
 
-            <div class="terminal-screen" id="inner">
-<!--  
-<p style="font-family:'VT323', monospace; font-size:14px; color:#787878; text-align: center;">Despite knowing the journey and where it leads, I embrace it and welcome every moment.</p>
+<!-- 下方：股價跑馬燈（Yahoo Finance） -->
+<div class="ticker" id="stock-bar"><div class="track" id="stock-track">Loading quotes…</div></div>
+
+<!-- 下方：新聞跑馬燈（BBC） -->
+<div class="ticker" id="news-bar"><div class="track" id="news-track">新聞載入中…</div></div>
+
+<div id="outer">
+<div id="middle">
+<div class="terminal-screen" id="inner">
+
+    <p id="date"></p>
+    <p id="clock"></p>
+
+    <div class="links-container"></div>
+
+<pre class="cat">
+      |\      _,,,---,,_
+ZZZzz /,`.-'`'    -.  ;-;;,_
+     |,4-  ) )-,_. ,\ (  `'-'
+    '---''(_/--'  `-'\_)
+</pre>
+
+</div>
+</div>
+</div>
+
+<!--
+================================================================
+  連結清單：只要改這裡
+  ----------------------------------------------------------------
+  [main]           開始新的一欄（括號內是欄位的 class 名稱）
+  ----標題----     以 - 開頭的行是分隔標題
+  名稱 | #色碼 | 網址     一個連結；色碼可以省略
+  / 名稱 | 網址          以 / 開頭：接在上一行後面，用 / 隔開
+  # 開頭的行是註解，空行會被忽略
+================================================================
 -->
+<script id="links" type="text/plain">
 
-<p id="demonew" style="font-size:small; color:#0C0C0C; text-align: center;"></p>
-<p id="demo" style="font-family: 'VT323', monospace; font-size:72px; color:#91989F; text-align: center;"></p>
+[main]
+----Yooo----
+lino            | #ffff99 | http://linoit.com/users/bergkamp94/canvases/240807
+LineBiz         | #aaff80 | https://account.line.biz/login?redirectUri=https%3A%2F%2Fmanager.line.biz%2F
+Feedly          | #007B43 | https://feedly.com/i/my
+JeeeFen         | #AC8181 | https://cec.mohw.gov.tw/
+BaoBay          |         | https://euservice.mohw.gov.tw/
+set.edu         | #B28FCE | https://www.set.edu.tw/setnet/reg/login.asp
+--favorites--
+W               | #E83018 | https://www.wdragons.com/
+cpbl_box        |         | https://www.cpbl.com.tw/box
+cpbl_schedule   |         | https://www.cpbl.com.tw/schedule
+cpbl_stats      |         | https://stats.cpbl.com.tw/
+rebas           | #E83099 | https://www.rebas.tw/
+NHK             | #7B90D2 | https://www3.nhk.or.jp/nhkworld/zt/ondemand/video/
+my.nintendo     | #9D2B22 | https://my.nintendo.com/
+sumo            | #D05A6E | http://www.sumo.or.jp/ResultData/torikumi/
+tomarigi        | #D05A6E | https://tomarigi.me/world
+sci.news        | #D03B6E | https://www.sci.news/
+_prose          | #B08988 | https://cerclearning.tp.edu.tw/classical
+ntu-ocw         | #0080ff | http://ocw.aca.ntu.edu.tw/ntu-ocw/
+/ PhET          | #39e600 | https://phet.colorado.edu/zh_TW/
+Obituaries      |         | https://zh.wikipedia.org/wiki/Portal:%E8%AE%A3%E9%97%BB
 
-<script>
-var today = new Date();
-var dd = today.getDate();
-var mm = today.getMonth()+1; //January is 0!
-var yyyy = today.getFullYear();
-if(dd<10) {
-  dd='0'+dd
-} 
 
-if(mm<10) {
-  mm='0'+mm
-} 
+[tech]
+----AI----
+G-Notebook      | #1a66ff | https://notebooklm.google.com/
+chatgpt         | #DAF7cc | https://chat.openai.com/
+claude          | #ff5b22 | https://claude.ai/new
+/ gemini        |         | https://gemini.google.com/app?hl=zh-TW
+/ copilot       |         | https://copilot.microsoft.com/
+----services----
+mapcruch        | #809fff | https://www.mapcrunch.com/
+eyny            | #27cbd5 | http://www.eyny.com/
+kindle          |         | https://read.amazon.com/
+/ keep          |         | https://keep.google.com/
+github          | #ff80df | http://github.com/
+/ hellogithub   | #aa88df | https://hellogithub.com/
+----tools----
+NAS             | #d580ff | https://192.168.0.78:5001/
+/ NAS-Q         | #e6b3ff | http://quickconnect.to/
+/ P880          | #27cb88 | http://192.168.1.1/main.html
+/ TPlink        | #29cbee | http://192.168.0.1/webpages/index.html
+speedtest       |         | https://www.speedtest.net/
+/ my ip         |         | http://atomurl.net/myip/
+html color picker |       | https://www.w3schools.com/colors/colors_picker.asp
+/ html color code |       | https://htmlcolorcodes.com
+google fonts    |         | https://fonts.google.com/
+JP color        |         | https://nipponcolors.com/
+/ ~.wiki        |         | https://zh.wikipedia.org/zh-tw/%E6%97%A5%E6%9C%AC%E4%BC%A0%E7%BB%9F%E8%89%B2%E7%B3%BB
+youtube-converter |       | https://ytmp3.cc/en11/
+vpngate         |         | https://www.vpngate.net/en/
 
-today = mm+'/'+dd+'/'+yyyy;
-document.getElementById("demonew").innerHTML = today;
-var myVar=setInterval(function(){myTimer()},1000);
 
-function myTimer() {
-    var d = new Date();
-    document.getElementById("demo").innerHTML = d.toLocaleTimeString('en-GB');
-}
+[varsity]
+----media----
+Hami            | #008A56 | https://hamivideo.hinet.net/%E9%9B%BB%E8%A6%96%E9%A4%A8/%E5%85%A8%E9%83%A8.do
+Netflix         | #E83015 | https://www.netflix.com/browse
+Youtube         | #994639 | https://www.youtube.com/
+twitch.tv       | #7B90a6 | https://www.twitch.tv
+Spotify         | #86C166 | https://open.spotify.com/browse
+bahamut.anime   | #CE9F6F | https://ani.gamer.com.tw/animeList.php
+anime1          | #F596AA | https://anime1.me/
+Abema.tv        |         | https://abema.tv/
+NHK world       |         | https://www3.nhk.or.jp/nhkworld/zt/
+----shopping----
+amazon.jp       |         | https://www.amazon.co.jp/
+/ amazon        |         | https://www.amazon.com/?language=zh_TW
+kakaku          |         | https://kakaku.com/
+/ biccamera     |         | https://www.biccamera.com/bc/main/
+rakuten.jp      |         | https://www.rakuten.co.jp/
+/ ~.tw          |         | https://www.rakuten.com.tw/
+ruten.tw        |         | https://www.ruten.com.tw/
+/ bid.yahoo.tw  |         | https://tw.bid.yahoo.com/
+My Day          |         | https://www.myday.com.tw/a_myday/index.php
+/ bid.yahoo.jp  |         | https://auctions.yahoo.co.jp/
+coolpc          |         | http://www.coolpc.com.tw/evaluate.php
+/ ~.m           |         | https://www.coolpc.com.tw/m/
+
+
+[programming]
+----$$----
+inv             | #ffff80 | https://www.investing.com/portfolio/?portfolioID=OTs%2BZGUyM2oyZWpiYzE3PA%3D%3D
+/ yahoo-f       | #e6e600 | https://finance.yahoo.com/portfolio/p_0/view/v1
+stock-futures-ranking |   | https://www.wantgoo.com/futures/stock-futures-ranking
+----query----
+duckduckgo      | #ff471a | https://duckduckgo.com/
+PubMed          | #0066ff | https://pubmed.ncbi.nlm.nih.gov/
+adv img search  | #DB5A6B | https://www.google.com/advanced_image_search
+masearch        | #006C7F | https://ma.mohw.gov.tw/masearch/SearchDOC-101-1.aspx
+lib.ccu         | #4D8FAC | https://lib.ccu.edu.tw/
+sci-hub         |         | https://sci-hub.ru/index
+/ z-lib         |         | https://z-library.sk/
+air quality     | #0055ee | https://aqicn.org/map/taiwan/hk/
+----gadgets----
+TETR.IO         | #b30086 | https://tetr.io/
+/ jstris        | #a64dff | https://jstris.jezevec10.com/
+tomato          | #b30000 | https://pomofocus.io/
+----psy----
+atcp            |         | http://www.atcp.org.tw/
+/ tacp          |         | http://taclip.org.tw/
+NYTimes         |         | https://www.nytimes.com/topic/subject/psychology-and-psychologists
+/ BPS           |         | https://digest.bps.org.uk/
+PsyBlog         |         | http://www.spring.org.uk/
+
+
+[social]
+----Blog----
+note            |         | https://note.com/
+/ hatena        |         | https://hatena.blog/
+ameblo          |         | https://ameblo.jp/
+/ livedoor      |         | https://blog.livedoor.com/category/
+----NEWS----
+BBC             | #ff5c33 | https://www.bbc.com/
+/ CNN           |         | https://edition.cnn.com/
+/ asahi         |         | https://www.asahi.com/
+/ nikkei        |         | https://zh.cn.nikkei.com/
+udn             | #ff3399 | https://udn.com/news/index
+/ ebc           | #aa3388 | https://news.ebc.net.tw/
+/ tvbs          | #aa6677 | https://news.tvbs.com.tw/
+/ yahoo         |         | https://tw.news.yahoo.com/
+----GAME----
+steamdb         | #ff5c33 | https://steamdb.info/
+----SNS----
+msg             | #1a75ff | https://www.messenger.com/
+/ twt           |         | https://twitter.com/home
+/ ig            |         | https://www.instagram.com/
+/ fb            |         | https://www.facebook.com/
+reddit          | #7B90D2 | http://reddit.com/
+/ ptt           |         | https://term.ptt.cc/
+-----x-----
+jtv             | #3B9F7E | https://jable.tv/
+/ missa         |         | https://missav.com/
+/ jrate         |         | https://www.javrate.com/
+fc2db           | #E66068 | https://fc2db.net/
+/ avt           | #90B99B | https://avtoday.io/cht/catalog/FC2.html
+/ javf          | #E66033 | https://javtiful.com/channel/fc2ppv
+javdb           | #E83033 | https://javdb.com/
+/ save-p        |         | https://www.saveporn.net/
+phb             |         | https://www.pornhub.com/video/search?search=blowjob
+/ epn           |         | https://www.eporner.com/tag/blowjob/
+/ xvd           |         | https://www.xvideos.com/?k=blowjob
+bangumi         |         | https://bangumi.moe/
+AIO             |         | https://www.aiosearch.com/
+/ 1337x.to      | #90B44B | https://1337x.to/
+/ TPB           |         | https://thepiratebay.org/
+nyaa            |         | https://sukebei.nyaa.si/
+
 </script>
 
-                <!-- links with sections -->
-                <div class="links-container">
-                    <div class="main">
-                        <ul class="hyperlinks" style="font-family:'VT323', monospace;">
-                          
-                            <li style="color:#91989F";class="separators">----Yooo----</li>
-                            <li><a style="color:#ffff99"; href="http://linoit.com/users/bergkamp94/canvases/240807">lino</a></li>
-							<li><a style="color:#aaff80"; href="https://account.line.biz/login?redirectUri=https%3A%2F%2Fmanager.line.biz%2F">LineBiz</a></li>
-                            <li><a style="color:#007B43"; href="https://feedly.com/i/my">Feedly</a></li>
-                            <li><a style="color:#AC8181"; href="https://cec.mohw.gov.tw/">JeeeFen</a></li>
-                            <li><a style="color:#"; href="https://euservice.mohw.gov.tw/">BaoBay</a></li>
-                            <li><a style="color:#B28FCE"; href="https://www.set.edu.tw/setnet/reg/login.asp">set.edu</a></li>
-                            <li style="color:#91989F";class="separators">--favorites--</li>
-                            <li><a style="color:#E83018";; href="https://www.wdragons.com/">W</a></li>
-                            <li><a style="color:#"; href="https://www.cpbl.com.tw/box">cpbl_box</a></li>
-                            <li><a style="color:#"; href="https://www.cpbl.com.tw/schedule">cpbl_schedule</a></li>
-							<li><a href="https://stats.cpbl.com.tw/">cpbl_stats</a></li>
-                            <li><a style="color:#E83099"; href="https://www.rebas.tw/">rebas</a></li>
-                            <li><a style="color:#7B90D2"; href="https://www3.nhk.or.jp/nhkworld/zt/ondemand/video/">NHK</a></li>
-                            <li><a style="color:#9D2B22"; href=" https://my.nintendo.com/">my.nintendo</a></li>
-                            <li><a style="color:#D05A6E"; href="http://www.sumo.or.jp/ResultData/torikumi/">sumo</a></li>
-                            <li><a style="color:#D05A6E"; href="https://tomarigi.me/world">tomarigi</a></li>
-                            <li><a style="color:#D03B6E"; href="https://www.sci.news/">sci.news</a></li>
-                            <li><a style="color:#B08988"; href="https://cerclearning.tp.edu.tw/classical">_prose</a></li>
-                            <li><a style="color:#0080ff"; href="http://ocw.aca.ntu.edu.tw/ntu-ocw/">ntu-ocw</a>/<a style="color:#39e600"; href="https://phet.colorado.edu/zh_TW/">PhET</a></li>
-                            <li><a href="https://zh.wikipedia.org/wiki/Portal:%E8%AE%A3%E9%97%BB">Obituaries</a></li>
-                        </ul>
-                    </div>
 
-                    <div class="tech">
-                    
-                        <ul class="hyperlinks" style="font-family:'VT323', monospace;">
-                         <li style="color:#91989F";class="separators">----AI----</li>
-						    <li><a style="color:#1a66ff" href="https://notebooklm.google.com/">G-Notebook</a></li>
-                            <li><a style="color:#DAF7cc"; href="https://chat.openai.com/">chatgpt</a></li>
-                            <li><a style="color:#ff5b22"; href="https://claude.ai/new">claude</a>/<a href="https://gemini.google.com/app?hl=zh-TW">gemini</a>/<a href="https://copilot.microsoft.com/">copilot</a></li>
-							
-                         <li style="color:#91989F";class="separators">----services----</li>
-							<li><a style="color:#809fff" href="https://www.mapcrunch.com/">mapcruch</a></li>
-                            <li><a style="color:#27cbd5" href="http://www.eyny.com/">eyny</a></li>
-                            <li><a style="color:#" href="https://read.amazon.com/">kindle</a>/<a href="https://keep.google.com/">keep</a></li>
-				            <li><a style="color:#ff80df" href="http://github.com/">github</a></li>
-                            <li style="color:#91989F";class="separators">----tools----</li>
-                            <li><a style="color:#d580ff" href="https://192.168.0.78:5001/">NAS</a>/<a style="color:#e6b3ff" href="http://quickconnect.to/">NAS-Q</a>/<a style="color:#27cb88" href="http://192.168.1.1/main.html">P880</a>/<a style="color:#29cbee" href="http://192.168.0.1/webpages/index.html">TPlink</a></li>
-                            <li><a href="https://www.speedtest.net/">speedtest</a>/<a style="color:#"; href="http://atomurl.net/myip/">my ip</a></li>
-                            <li><a style="color:#"; href="https://www.w3schools.com/colors/colors_picker.asp">html color picker</a></li><a style="color:#"; href="https://htmlcolorcodes.com">html color code</a>
-                            <li><a style="color:#"; href="https://fonts.google.com/">google fonts</a></li>
-                            <li><a style="color:#"; href="https://nipponcolors.com/">JP color</a>/<a style="color:#"; href="https://zh.wikipedia.org/zh-tw/%E6%97%A5%E6%9C%AC%E4%BC%A0%E7%BB%9F%E8%89%B2%E7%B3%BB">~.wiki</a></li>
-                            
-                            <li><a href="https://ytmp3.cc/en11/">youtube-converter</a></li>
-                            <li><a href="https://www.vpngate.net/en/">vpngate</a></li>
-                            
+<script>
+// ---- 日期與時鐘 ----
+const pad = n => String(n).padStart(2, '0');
+const now = new Date();
+document.getElementById('date').textContent =
+    pad(now.getMonth() + 1) + '/' + pad(now.getDate()) + '/' + now.getFullYear();
+const tick = () => document.getElementById('clock').textContent = new Date().toLocaleTimeString('en-GB');
+tick();
+setInterval(tick, 1000);
 
-                            
-                        </ul>
-                    </div>
+// ---- 把上面的連結清單變成頁面（一般不需要改） ----
+const box = document.querySelector('.links-container');
+let ul, li;
+for (const raw of document.getElementById('links').textContent.split('\n')) {
+    let line = raw.trim();
+    if (!line || line.startsWith('#')) continue;
 
-                    <div class="varsity">
-                       
-                        <ul class="hyperlinks" style="font-family:'VT323', monospace;">
-                            
-                            <li style="color:#91989F";class="separators">----media----</li>
-                            <li><a style="color:#008A56"; href="https://hamivideo.hinet.net/%E9%9B%BB%E8%A6%96%E9%A4%A8/%E5%85%A8%E9%83%A8.do">Hami</a></li>
-                            <li><a style="color:#E83015"; href="https://www.netflix.com/browse">Netflix</a></li>
-                            <li><a style="color:#994639"; href="https://www.youtube.com/">Youtube</a></li>
-                            <li><a style="color:#7B90a6"; href="https://www.twitch.tv">twitch.tv</a></li>
-                            <li><a style="color:#86C166"; href="https://open.spotify.com/browse">Spotify</a></li>
-                            <li><a style="color:#CE9F6F"href="https://ani.gamer.com.tw/animeList.php">bahamut.anime</a></li>
-                            <li><a style="color:#F596AA"; href="https://anime1.me/">anime1</a></li>
-                            <li><a href="https://abema.tv/">Abema.tv</a></li>
-							<li><a href="https://www3.nhk.or.jp/nhkworld/zt/">NHK world</a></li>
-                            <li style="color:#91989F";class="separators">----shopping----</li>
-                             <li><a href="https://www.amazon.co.jp/">amazon.jp</a>/<a href="https://www.amazon.com/?language=zh_TW">amazon</a></li>
-                            <li><a href="https://kakaku.com/">kakaku</a>/<a href="https://www.biccamera.com/bc/main/">biccamera</a></li>
-                            <li><a href="https://www.rakuten.co.jp/">rakuten.jp</a>/<a href="https://www.rakuten.com.tw/">~.tw</a>
-                            </li>
-                            <li><a href="https://www.ruten.com.tw/">ruten.tw</a>/<a href="https://tw.bid.yahoo.com/">bid.yahoo.tw</a></li>
-                            <li><a href="https://www.myday.com.tw/a_myday/index.php">My Day</a>/<a href="https://auctions.yahoo.co.jp/">bid.yahoo.jp</a></li>
-                            <li><a href="http://www.coolpc.com.tw/evaluate.php">coolpc</a>/<a href="https://www.coolpc.com.tw/m/">~.m</a></li>
-                        </ul>
-                    </div>
+    if (line.startsWith('[')) {                      // 新的一欄
+        const div = document.createElement('div');
+        div.className = line.slice(1, -1).trim();
+        ul = document.createElement('ul');
+        ul.className = 'hyperlinks';
+        div.append(ul);
+        box.append(div);
+        continue;
+    }
+    if (line.startsWith('-')) {                      // 分隔標題
+        li = document.createElement('li');
+        li.className = 'sep';
+        li.textContent = line;
+        ul.append(li);
+        continue;
+    }
 
+    const sameLine = line.startsWith('/');           // 接在上一行
+    if (sameLine) line = line.slice(1);
+    let name = '', color = '', url = '';
+    for (const part of line.split('|').map(s => s.trim()).filter(Boolean)) {
+        if (part.startsWith('#')) color = part;
+        else if (/^https?:\/\//.test(part)) url = part;
+        else name = part;
+    }
+    const a = document.createElement('a');
+    a.textContent = name;
+    a.href = url;
+    if (color) a.style.color = color;
 
-                    <div class="programming">
-                       
-                        <ul class="hyperlinks" style="font-family:'VT323', monospace;">
-                            <li style="color:#91989F";class="separators">----$$----</li>
-                            <li><a style="color:#ffff80" href="https://www.investing.com/portfolio/?portfolioID=OTs%2BZGUyM2oyZWpiYzE3PA%3D%3D">inv</a>/<a style="color:#e6e600" href="https://finance.yahoo.com/portfolio/p_0/view/v1">yahoo-f</a></li>
-                            <li><a href="https://www.wantgoo.com/futures/stock-futures-ranking">stock-futures-ranking</a></li>
-                            <li style="color:#91989F";class="separators">----query----</li>
-                            <li><a style="color:#ff471a"; href="https://duckduckgo.com/">duckduckgo</a></li>
-                            <li><a style="color:#0066ff"; href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a></li>
-                            <li><a style="color:#DB5A6B"; href="https://www.google.com/advanced_image_search">adv img search</a></li>
-                            <li><a style="color:#006C7F"; href="https://ma.mohw.gov.tw/masearch/SearchDOC-101-1.aspx">masearch</a></li>
-                            <li><a style="color:#4D8FAC"; href="https://lib.ccu.edu.tw/">lib.ccu</a></li>
-                            <li><a href="https://sci-hub.ru/index">sci-hub</a>/<a href="https://z-library.sk/">z-lib</a></li>
-                            <li><a style="color:#0055ee"; href="https://aqicn.org/map/taiwan/hk/">air quality</a></li>
-                            <li style="color:#91989F";class="separators">----gadgets----</li>
-                            <li><a style="color:#b30086"; href="https://tetr.io/">TETR.IO</a>/<a style="color:#a64dff"; href="https://jstris.jezevec10.com/">jstris</a></li>
-							<li><a style="color:#b30000"; href="https://pomofocus.io/">tomato</a></li>
-                            <li style="color:#91989F";class="separators">----psy----</li>
-                            <li><a href="http://www.atcp.org.tw/">atcp</a>/<a href="http://taclip.org.tw/">tacp</a></li>
-                            <li><a href="https://www.nytimes.com/topic/subject/psychology-and-psychologists">NYTimes</a>/<a href="https://digest.bps.org.uk/">BPS</a></li>
-                            <li><a href="http://www.spring.org.uk/">PsyBlog</a></li>
+    if (sameLine && li) {
+        li.append('/', a);
+    } else {
+        li = document.createElement('li');
+        li.append(a);
+        ul.append(li);
+    }
+}
 
-                        </ul>
-                    </div>
+// =============================================================
+//  股價跑馬燈（資料來自 Yahoo Finance）
+//  要改股票：每行「Yahoo 代號  顯示名稱」，# 開頭是註解
+//  台股上市：代號.TW　上櫃：代號.TWO　指數前面加 ^
+// =============================================================
+const STOCKS = `
+^TWII      TAIEX
+2330.TW    TSMC
+2317.TW    Foxconn
+2454.TW    MediaTek
+0050.TW    0050
+^GSPC      S&P500
+^IXIC      NASDAQ
+^DJI       DOW
+^N225      Nikkei
+TWD=X      USD/TWD
+JPY=X      USD/JPY
+BTC-USD    BTC
+`;
+const STOCK_REFRESH_MIN = 2;   // 每幾分鐘更新股價
+const STOCK_SPEED = 12.5;       // 股價捲動速度（每秒幾像素，數字越大越快）
+
+// =============================================================
+//  新聞跑馬燈：RSS 來源（可以放好幾個）
+// =============================================================
+const NEWS_FEEDS = [
+    'https://feeds.bbci.co.uk/news/rss.xml',              // BBC 頭條（英文）
+    // 'https://feeds.bbci.co.uk/news/world/rss.xml',     // BBC 國際
+    // 'https://feeds.bbci.co.uk/zhongwen/trad/rss.xml',  // BBC 中文（繁體）
+    // 'http://rss.cnn.com/rss/edition.rss',              // CNN（官方 RSS 可能很久才更新）
+];
+const NEWS_REFRESH_MIN = 10;   // 每幾分鐘更新新聞
+const NEWS_SPEED = 40;         // 新聞捲動速度（每秒幾像素，數字越大越快）
 
 
-                    <div class="social"> 
-                        <ul class="hyperlinks" style="font-family:'VT323', monospace;">
-						<li style="color:#91989F";class="separators">----Blog----</li>
-                            <li><a href="https://note.com/">note</a>/<a href="https://hatena.blog/">hatena</a></li>
-							<li><a href="https://ameblo.jp/">ameblo</a>/<a href="https://blog.livedoor.com/category/">livedoor</a></li>
-						<li style="color:#91989F";class="separators">----NEWS----</li>
-                            <li><a style="color:#ff5c33"; href="https://www.bbc.com/">BBC</a>/<a href="https://edition.cnn.com/">CNN</a>/<a href="https://www.asahi.com/">asahi</a>/<a href="https://zh.cn.nikkei.com/">nikkei</a></li>
-                            <li><a style="color:#ff3399"; href="https://udn.com/news/index">udn</a>/<a style="color:#aa3388"; href="https://news.ebc.net.tw/">ebc</a>/<a style="color:#aa6677"; href="https://news.tvbs.com.tw/">tvbs</a>/<a href="https://tw.news.yahoo.com/">yahoo</a></li>
-                            <li style="color:#91989F";class="separators">----SNS----</li>
-                            <li><a style="color:#1a75ff"; href="https://www.messenger.com/">msg</a>/<a href="https://twitter.com/home">twt</a>/<a href="https://www.instagram.com/">ig</a>/<a href="https://www.facebook.com/">fb</a></li>
-                            <li><a style="color:#7B90D2"; href="http://reddit.com/">reddit</a>/<a href="https://term.ptt.cc/">ptt</a></li>
-                            <li style="color:#91989F";class="separators">-----x-----</li>
-                            <li><a style="color:#3B9F7E"; href="https://jable.tv/">jtv</a>/<a href="https://missav.com/">missa</a>/<a href="https://www.javrate.com/">jrate</a></li>
-                            <li><a style="color:#E66068"; href="https://fc2db.net/">fc2db</a>/<a style="color:#90B99B"; href="https://avtoday.io/cht/catalog/FC2.html">avt</a>/<a style="color:#E66033"; href="https://javtiful.com/channel/fc2ppv">javf</a></li>
-                            <li><a style="color:#E83033"; href="https://javdb.com/">javdb</a>/<a href="https://www.saveporn.net/">save-p</a></li>
-                            
-                            <li><a href="https://www.pornhub.com/video/search?search=blowjob">phb</a>/<a href="https://www.eporner.com/tag/blowjob/">epn</a>/<a href="https://www.xvideos.com/?k=blowjob">xvd</a></li>
-                            <li><a style="color:#"; href="https://bangumi.moe/">bangumi</a></li>
-                            <li><a href="https://www.aiosearch.com/">AIO</a>/<a style="color:#90B44B"; href="https://1337x.to/">1337x.to</a>/<a href="https://thepiratebay.org/">TPB</a></li>
-                            <li><a href="https://sukebei.nyaa.si/">nyaa</a></li>
-                  
-                        </ul>
-                    </div>
+// ---- 以下一般不需要改 ----
 
-                    <!-- <div class="music"> 
-                            <ul class="hyperlinks">
-                                <li id="music-h">music</li>
-                                <li><a href="">empty_link</a></li>
-                                <li><a href="">empty_link</a></li>
-                                <li><a href="">empty_link</a></li>
-                        </ul>
-                    </div>
-                    -->
+// 瀏覽器不能直接讀 Yahoo / BBC 的資料，所以透過免費的轉接服務 allorigins，失敗會自動重試
+const PROXIES = [
+    u => 'https://api.allorigins.win/get?url=' + encodeURIComponent(u),   // 回傳 {contents: ...}
+    u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
+];
+let goodProxy = 0;
+async function viaProxy(url) {
+    for (let k = 0; k < PROXIES.length * 2; k++) {        // 每種方式各試兩次
+        const p = (goodProxy + k) % PROXIES.length;
+        try {
+            const r = await fetch(PROXIES[p](url) + (k >= PROXIES.length ? '&_=' + Date.now() : ''));
+            if (!r.ok) continue;
+            let text = await r.text();
+            if (text.startsWith('{"contents"')) text = JSON.parse(text).contents;
+            if (!text) continue;
+            goodProxy = p;
+            return text;
+        } catch (e) {}
+    }
+    throw new Error('proxy failed');
+}
 
-                    <!--                    
-                    <div class="media">
-                        <ul class="hyperlinks">
-                            <li id="media-h">media</li>
-                            <li><a href="https://unsplash.com/">unsplash</a></li>
-                            <li><a href="https://videos.pexels.com/">pexels_video</a></li>
-                        </ul>
-                    </div>
-                    -->
+function setSpeed(track, speed) {
+    track.style.animationDuration = (track.scrollWidth / speed) + 's';
+}
 
-                    <!--<div class="gaming">
-                        <ul class="hyperlinks">
-                            <li id="gaming-h">shopping</li>
-                           
-                        </ul>
-                    </div>
-                        -->
+// ---- 股價 ----
+const stockList = STOCKS.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'))
+    .map(l => { const [sym, ...name] = l.split(/\s+/); return { sym, name: name.join(' ') || sym }; });
+const fmt = n => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-                </div><!-- inner -->
+let stockBuilt = false;
+async function loadStocks() {
+    const track = document.getElementById('stock-track');
+    let data;
+    try {   // 一次抓全部股票
+        const url = 'https://query1.finance.yahoo.com/v8/finance/spark?symbols='
+            + encodeURIComponent(stockList.map(s => s.sym).join(',')) + '&range=1d&interval=1d';
+        data = JSON.parse(await viaProxy(url));
+    } catch (e) {
+        if (!stockBuilt) track.textContent = 'Quotes unavailable, retrying soon…';
+        return;
+    }
+    if (!stockBuilt) {                       // 第一次：建立每檔股票的位置
+        track.textContent = '';
+        stockList.forEach(s => {
+            const a = document.createElement('a');
+            a.href = 'https://finance.yahoo.com/quote/' + encodeURIComponent(s.sym);
+            a.target = '_blank';
+            a.className = 'gap';
+            a.innerHTML = '<span class="nm"></span> <span class="px">--</span> <span class="ch"></span>';
+            a.querySelector('.nm').textContent = s.name;
+            track.append(a);
+            s.el = a;
+        });
+    }
+    stockList.forEach(s => {                 // 更新數字
+        const d = data[s.sym];
+        if (!d) return;
+        const price = d.fulldayPrice ?? d.close?.at(-1);
+        if (price == null) return;
+        const diff = d.fulldayChange ?? (price - d.chartPreviousClose);
+        const pct  = d.fulldayChangePercent ?? (diff / d.chartPreviousClose * 100);
+        s.el.querySelector('.px').textContent = fmt(price);
+        const ch = s.el.querySelector('.ch');
+        ch.textContent = (diff >= 0 ? '▲' : '▼') + fmt(Math.abs(diff)) + ' (' + (diff >= 0 ? '+' : '') + pct.toFixed(2) + '%)';
+        ch.className = 'ch ' + (diff > 0 ? 'up' : diff < 0 ? 'down' : '');
+    });
+    if (!stockBuilt) { setSpeed(track, STOCK_SPEED); stockBuilt = true; }
+}
+loadStocks();
+setInterval(loadStocks, STOCK_REFRESH_MIN * 60 * 1000);
 
-                <!-- search with duckduckgo-->
-<!--  <pre style="font-family:'VT323', monospace; color:#91989F; font-size:12px; text-align: center;">
-      _             _             _             _    |  See No Evil +
-      c -.          { ".          c "}          c ".  |  Hear No Evil +
-  \_   / \   +  \_   /\\   +  \_   / \/  =  \_   / \^  |  Speak No Evil =
-     \_| ||        \_|  |        \_|  |        \_| ||   |  One Bored Monkey
+// ---- 新聞 ----
+async function getFeed(url) {
+    try {   // 先用 rss2json
+        const r = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(url));
+        const j = await r.json();
+        if (j.status === 'ok' && j.items.length) return j.items.map(i => ({ title: i.title, link: i.link }));
+    } catch (e) {}
+    const xml = new DOMParser().parseFromString(await viaProxy(url), 'text/xml');
+    return [...xml.querySelectorAll('item')].slice(0, 30).map(i => ({
+        title: i.querySelector('title')?.textContent,
+        link:  i.querySelector('link')?.textContent,
+    }));
+}
 
+async function loadNews() {
+    const track = document.getElementById('news-track');
+    const results = await Promise.allSettled(NEWS_FEEDS.map(getFeed));
+    const items = results.flatMap(r => r.status === 'fulfilled' ? r.value : []).filter(i => i.title);
+    if (!items.length) {
+        if (!track.querySelector('a')) track.textContent = '新聞暫時無法載入';
+        return;
+    }
+    track.textContent = '';
+    items.forEach((it, n) => {
+        if (n) { const s = document.createElement('span'); s.className = 'dot'; s.textContent = '◆'; track.append(s); }
+        const a = document.createElement('a');
+        a.href = it.link; a.target = '_blank'; a.textContent = it.title;
+        track.append(a);
+    });
+    setSpeed(track, NEWS_SPEED);
+}
+loadNews();
+setInterval(loadNews, NEWS_REFRESH_MIN * 60 * 1000);
+</script>
 
-</pre> -->
-<pre style="font-family:'VT323', monospace; color:#91989F; font-size:14px; text-align: center;">
-      |\      _,,,---,,_            
-ZZZzz /,`.-'`'    -.  ;-;;,_        
-     |,4-  ) )-,_. ,\ (  `'-'       
-    '---''(_/--'  `-'\_)            
-    
-</pre> 
-<!--<pre style="font-family:'', monospace; color:#91989F; font-size:14px; text-align: center;">
-░░░░░░░░░░░░▄░░▄░▀█▄░░
-░░▄████████▄██▄██▄██░░
-░░█████████████▄████▌░
-░░▌████████████▀▀▀▀▀░░
-▒▀▒▐█▄▐█▄▐█▄▐█▄▒░▒░▒░▒
-
-</pre> -->
-
-            </div><!-- middle -->
-
-                       </div>
-
-           <!-- music stuff to add
-            <div class="music-embed">
-                <iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/327432184&color=%23c75457&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe>
-            </div>
-            -->
-        </div>
-  
-    <script src="themes.js"></script>
+<script src="themes.js"></script>
 </body>
-
 </html>
